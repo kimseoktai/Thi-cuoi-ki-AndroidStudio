@@ -9,14 +9,19 @@ import androidx.work.WorkerParameters;
 
 public class MyWorker extends Worker {
 
-    public MyWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
+    public MyWorker(
+            @NonNull Context context,
+            @NonNull WorkerParameters workerParams) {
+
         super(context, workerParams);
     }
 
     @NonNull
     @Override
     public Result doWork() {
-        Log.d("debug","Đồng bộ dữ liệu");
+
+        Log.d("debug", "Đồng bộ dữ liệu");
+
         return Result.success();
     }
 }

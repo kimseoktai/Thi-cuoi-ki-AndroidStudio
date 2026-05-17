@@ -11,6 +11,7 @@ import java.net.URL;
 import javax.net.ssl.HttpsURLConnection;
 
 public class MyThread extends Thread {
+
     String imageUrl;
     Context context;
 
@@ -21,19 +22,35 @@ public class MyThread extends Thread {
 
     @Override
     public void run() {
+
         try {
+
             URL url = new URL(imageUrl);
-            HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
+
+            HttpsURLConnection connection =
+                    (HttpsURLConnection) url.openConnection();
+
             connection.connect();
-            InputStream is = connection.getInputStream();
-            Bitmap bitmap = BitmapFactory.decodeStream(is);
-            ((Activity)context).runOnUiThread(() -> {
-                ((MainActivity)context).imageView.setImageBitmap(bitmap);
+
+            InputStream is =
+                    connection.getInputStream();
+
+            Bitmap bitmap =
+                    BitmapFactory.decodeStream(is);
+
+            ((Activity) context).runOnUiThread(() -> {
+
+                ((MainActivity) context)
+                        .imageView
+                        .setImageBitmap(bitmap);
+
             });
+
             is.close();
+
         } catch (Exception e) {
+
             throw new RuntimeException(e);
         }
     }
 }
-
